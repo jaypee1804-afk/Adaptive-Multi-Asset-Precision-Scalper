@@ -1,0 +1,1 @@
+# Adaptive-Multi-Asset-Precision-Scalper
