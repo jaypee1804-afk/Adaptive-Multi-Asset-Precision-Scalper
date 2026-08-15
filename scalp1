@@ -1,0 +1,147 @@
+//+------------------------------------------------------------------+
+//| Adaptive Multi-Asset Precision Scalper                           |
+//| Main EA Entry Point                                              |
+//+------------------------------------------------------------------+
+
+#property copyright "2026"
+#property version "1.0"
+#property description "Professional Modular Scalping EA for BTCUSD, XAUUSD, US100"
+#property strict
+
+// Include core modules
+#include "Include/Core/Config.mqh"
+#include "Include/Core/Types.mqh"
+#include "Include/Core/Constants.mqh"
+#include "Include/Core/Utilities.mqh"
+#include "Include/Market/SymbolNormalizer.mqh"
+
+//====================================================================
+// GLOBAL OBJECTS & STATE
+//====================================================================
+
+CSymbolNormalizer g_symbolNorm;       // Symbol normalization
+SymbolInfo g_symbolInfo;              // Current symbol spec
+MarketState g_marketState;            // Market regime & volatility
+TrendState g_trendState;              // Multi-timeframe trends
+RiskState g_riskState;                // Risk tracking
+PositionState g_positionState;        // Active position info
+
+bool g_initialized = false;
+
+//====================================================================
+// EA INITIALIZATION
+//====================================================================
+
+void OnInit()
+{
+   Print("================================");
+   Print(EA_NAME, " v", EA_VERSION);
+   Print("Magic: ", EA_MAGIC);
+   Print("================================");
+   
+   // Initialize symbol normalization
+   if(!g_symbolNorm.Initialize(_Symbol))
+   {
+      Print("FATAL: Symbol initialization failed for ", _Symbol);
+      return;
+   }
+   
+   g_symbolInfo = g_symbolNorm.GetSymbolInfo();
+   
+   // Verify symbol trading is enabled
+   if(!g_symbolNorm.IsSymbolTradeEnabled())
+   {
+      Print("ERROR: Trading is not enabled for ", _Symbol);
+      return;
+   }
+   
+   Print("EA initialized successfully for ", _Symbol);
+   Print("Digits: ", g_symbolInfo.digits);
+   Print("Point: ", g_symbolInfo.point);
+   Print("Spread: ", g_symbolInfo.spreadPoints, " pts");
+   
+   g_initialized = true;
+}
+
+//====================================================================
+// EA MAIN LOOP (TICK)
+//====================================================================
+
+void OnTick()
+{
+   if(!g_initialized)
+      return;
+   
+   // TODO: Phase 2+
+   // 1. Update market data
+   // 2. Analyze market regime
+   // 3. Detect trend
+   // 4. Analyze structure
+   // 5. Generate signals
+   // 6. Evaluate confluence
+   // 7. Check filters (spread, news, session, risk)
+   // 8. Execute entry
+   // 9. Manage trailing stops
+   // 10. Update dashboard
+}
+
+//====================================================================
+// DEINITIALIZATION
+//====================================================================
+
+void OnDeinit(const int reason)
+{
+   Print("EA deinitialized. Reason: ", reason);
+   // Cleanup will be handled by destructors
+}
+
+//====================================================================
+// PLACEHOLDER FUNCTIONS (TO BE IMPLEMENTED IN PHASES 2-11)
+//====================================================================
+
+// These are stubs to verify the project compiles
+
+void UpdateMarketData()
+{
+   // Phase 2: Fetch H1/M15/M5/M1 data
+}
+
+void AnalyzeMarketRegime()
+{
+   // Phase 3: Detect regime using ATR, ADX, EMAs
+}
+
+void DetectTrend()
+{
+   // Phase 3: Multi-timeframe trend detection
+}
+
+void AnalyzeStructure()
+{
+   // Phase 3: Swing points, break of structure
+}
+
+void GenerateSignals()
+{
+   // Phases 4-6: Candle patterns + 5 strategies
+}
+
+void EvaluateConfluence()
+{
+   // Phase 7: Score-based entry system
+}
+
+void ExecuteTrade()
+{
+   // Phase 8-9: Risk-managed entry execution
+}
+
+void ManageTrailingStops()
+{
+   // Phase 9: Progressive trailing state machine
+}
+
+void UpdateDashboard()
+{
+   // Phase 11: Real-time status display
+}
